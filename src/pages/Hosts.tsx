@@ -21,6 +21,7 @@ import {
   Server,
   XCircle,
 } from 'lucide-react';
+import { buildHostDetailPath } from '@/config/paths';
 import { StatusBadge } from '@/components/ui/status-badge';
 import { TableSkeleton } from '@/components/ui/table-skeleton';
 import { DataTableEmptyRow, DataTableErrorRow } from '@/components/ui/data-table-state';
@@ -452,7 +453,7 @@ export default function Hosts() {
                       </div>
                       <div>
                         <Link
-                          to={`/infrastructure/hosts/${encodeURIComponent(host.hostname)}`}
+                          to={buildHostDetailPath(host.hostname)}
                           className="font-semibold transition-colors hover:text-primary"
                         >
                           {host.hostname}

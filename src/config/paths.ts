@@ -26,3 +26,6 @@ export const ROUTE_PATHS = {
   PAGE_TEMPLATE_DIALOG: '/page-templates/dialog',
   PAGE_TEMPLATE_STATS: '/page-templates/stats',
 } as const;
+
+export const buildHostDetailPath = (hostname: string): string =>
+  `${ROUTE_PATHS.HOST_LIST}/${encodeURIComponent(hostname)}`;

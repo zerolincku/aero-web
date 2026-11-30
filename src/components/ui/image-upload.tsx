@@ -18,27 +18,31 @@ export const ImageUpload = React.forwardRef<HTMLInputElement, ImageUploadProps>(
     const { t } = useTranslation()
     const [dragActive, setDragActive] = React.useState(false)
     const [preview, setPreview] = React.useState<string | null>(value)
-    const [, setFile] = React.useState<File | null>(null)
     const inputRef = React.useRef<HTMLInputElement>(null)
+    const createdObjectUrlRef = React.useRef<string | null>(null)
+
+    const revokeCreatedUrl = React.useCallback(() => {
+      if (createdObjectUrlRef.current) {
+        URL.revokeObjectURL(createdObjectUrlRef.current)
+        createdObjectUrlRef.current = null
+      }
+    }, [])
 
     React.useEffect(() => {
       if (value !== undefined) {
+        if (createdObjectUrlRef.current && createdObjectUrlRef.current !== value) {
+          revokeCreatedUrl()
+        }
         setPreview(value)
       }
-    }, [value])
+    }, [value, revokeCreatedUrl])
 
-    // Cleanup object URL
-    React.useEffect(() => {
-      return () => {
-        if (preview && preview.startsWith('blob:')) {
-          URL.revokeObjectURL(preview)
-        }
-      }
-    }, [preview])
+    // Cleanup object URL created by this component
+    React.useEffect(() => revokeCreatedUrl, [revokeCreatedUrl])
 
     const handleFile = (newFile: File | null) => {
       if (!newFile) {
-        setFile(null)
+        revokeCreatedUrl()
         setPreview(null)
         onChange?.(null)
         return
@@ -49,8 +53,9 @@ export const ImageUpload = React.forwardRef<HTMLInputElement, ImageUploadProps>(
         return
       }
 
-      setFile(newFile)
+      revokeCreatedUrl()
       const objectUrl = URL.createObjectURL(newFile)
+      createdObjectUrlRef.current = objectUrl
       setPreview(objectUrl)
       onChange?.(newFile)
     }

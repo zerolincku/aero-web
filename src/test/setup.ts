@@ -15,6 +15,14 @@ Object.defineProperty(window, 'matchMedia', {
   }),
 });
 
+if (typeof globalThis.ResizeObserver === 'undefined') {
+  globalThis.ResizeObserver = class ResizeObserver {
+    observe() {}
+    unobserve() {}
+    disconnect() {}
+  };
+}
+
 beforeEach(async () => {
   localStorage.clear();
   await i18n.changeLanguage('en');

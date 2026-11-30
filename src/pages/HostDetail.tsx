@@ -5,6 +5,7 @@ import { Button } from '@/components/ui/button';
 import { Card } from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
+import { StatusBadge } from '@/components/ui/status-badge';
 import { cn } from '@/lib/utils';
 import {
   AlertTriangle,
@@ -175,9 +176,7 @@ export default function HostDetail() {
                 <span>·</span>
                 <span>{host.regionLabel}</span>
                 <span>·</span>
-                <span className="inline-flex items-center rounded-full bg-emerald-100 px-2.5 py-0.5 text-xs font-medium text-emerald-700">
-                  {t('hostDetail.status.online')}
-                </span>
+                <StatusBadge status="Online" label={t('hostDetail.status.online')} />
               </div>
             ) : (
               <div className="mt-2 flex flex-wrap items-center gap-3 text-sm text-muted-foreground">
@@ -500,18 +499,11 @@ export default function HostDetail() {
                     </TableCell>
 
                     <TableCell>
-                      <span
-                        className={cn(
-                          'inline-flex items-center rounded-full px-2.5 py-1 text-xs font-medium',
-                          vm.status === 'running' && 'bg-emerald-100 text-emerald-700 dark:bg-emerald-900/30 dark:text-emerald-400',
-                          vm.status === 'paused' && 'bg-amber-100 text-amber-700 dark:bg-amber-900/30 dark:text-amber-400',
-                          vm.status === 'error' && 'bg-red-100 text-red-700 dark:bg-red-900/30 dark:text-red-400',
-                        )}
-                      >
-                        {vm.status === 'running' && t('hostDetail.status.running')}
-                        {vm.status === 'paused' && t('hostDetail.status.paused')}
-                        {vm.status === 'error' && t('hostDetail.status.error')}
-                      </span>
+                      <StatusBadge
+                        status={vm.status}
+                        label={t(`hostDetail.status.${vm.status}`)}
+                        className="py-1"
+                      />
                     </TableCell>
 
                     <TableCell className="font-mono text-sm">{vm.ip}</TableCell>

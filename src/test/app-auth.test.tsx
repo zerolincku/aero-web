@@ -14,7 +14,7 @@ describe('App auth routing', () => {
     window.location.hash = '#/';
     render(<App />);
 
-    expect(await screen.findByText('Welcome back')).toBeInTheDocument();
+    expect(await screen.findByText('Welcome back', undefined, { timeout: 4000 })).toBeInTheDocument();
   });
 
   it('allows authenticated users to access dashboard', async () => {

@@ -48,4 +48,20 @@ describe('useFetchData', () => {
     expect(result.current.error?.message).toBe('request failed');
     expect(result.current.loading).toBe(false);
   });
+
+  it('does not refetch on rerender when an inline fetcher is passed', async () => {
+    const spy = vi.fn(async () => 'ok');
+    const { result, rerender } = renderHook(
+      ({ label }: { label: string }) => useFetchData(async () => {
+        void label;
+        return spy();
+      }),
+      { initialProps: { label: 'initial' } },
+    );
+
+    await waitFor(() => expect(result.current.data).toBe('ok'));
+    rerender({ label: 'updated' });
+
+    expect(spy).toHaveBeenCalledTimes(1);
+  });
 });

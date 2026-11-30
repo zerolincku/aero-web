@@ -30,14 +30,24 @@ describe('ThemePicker', () => {
         <ThemePicker isCollapsed={false} />
       </SidebarProvider>
     );
-    
-    // Open dropdown
-    fireEvent.click(screen.getByRole('button'));
-    
+
+    const trigger = screen.getByRole('button');
+    expect(trigger).toHaveAttribute('aria-expanded', 'false');
+
+    // Open popover
+    fireEvent.click(trigger);
+    expect(trigger).toHaveAttribute('aria-expanded', 'true');
+
     // Click dark theme
-    fireEvent.click(screen.getByRole('button', { name: /common\.theme\.dark/i }));
-    
+    const darkButton = screen.getByRole('button', { name: /common\.theme\.dark/i });
+    fireEvent.click(darkButton);
+
     expect(useStore.getState().theme).toBe('dark');
+    expect(darkButton).toHaveAttribute('aria-pressed', 'true');
+
+    // Escape dismisses popover
+    fireEvent.keyDown(document, { key: 'Escape' });
+    expect(trigger).toHaveAttribute('aria-expanded', 'false');
   });
 
   it('allows changing theme color', () => {
@@ -46,13 +56,15 @@ describe('ThemePicker', () => {
         <ThemePicker isCollapsed={false} />
       </SidebarProvider>
     );
-    
-    // Open dropdown
+
+    // Open popover
     fireEvent.click(screen.getByRole('button'));
-    
+
     // Click blue color
-    fireEvent.click(screen.getByRole('button', { name: /sidebar\.accentColor blue/i }));
-    
+    const blueButton = screen.getByRole('button', { name: /sidebar\.accentColor blue/i });
+    fireEvent.click(blueButton);
+
     expect(useStore.getState().themeColor).toBe('blue');
+    expect(blueButton).toHaveAttribute('aria-pressed', 'true');
   });
 });

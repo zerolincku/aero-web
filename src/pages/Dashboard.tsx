@@ -17,6 +17,7 @@ import {
   ShieldPlus,
 } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
+import { ROUTE_PATHS } from '@/config/paths';
 
 type SummaryCard = {
   id: string;
@@ -213,7 +214,7 @@ function Dashboard() {
                 variant="ghost"
                 size="sm"
                 className="text-primary"
-                onClick={() => navigate('/infrastructure/hosts')}
+                onClick={() => navigate(ROUTE_PATHS.HOST_LIST)}
               >
                 {t('dashboard.viewAllHosts')}
               </Button>

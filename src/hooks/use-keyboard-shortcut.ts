@@ -1,33 +1,48 @@
-import { useEffect } from 'react';
+import { useEffect, useEffectEvent } from 'react';
 
 type KeyboardShortcutOptions = {
   ctrlOrMetaKey?: boolean;
   preventDefault?: boolean;
+  enabled?: boolean;
 };
 
 export function useKeyboardShortcut(
   key: string,
   callback: (event: KeyboardEvent) => void,
-  options: KeyboardShortcutOptions = {}
+  options: KeyboardShortcutOptions = {},
 ) {
+  const {
+    ctrlOrMetaKey = false,
+    preventDefault = false,
+    enabled = true,
+  } = options;
+
+  const onKeyMatch = useEffectEvent((event: KeyboardEvent) => {
+    callback(event);
+  });
+
   useEffect(() => {
+    if (!enabled) {
+      return;
+    }
+
     const handleKeyDown = (event: KeyboardEvent) => {
       if (event.key.toLowerCase() !== key.toLowerCase()) {
         return;
       }
-      
-      if (options.ctrlOrMetaKey && !event.metaKey && !event.ctrlKey) {
+
+      if (ctrlOrMetaKey && !event.metaKey && !event.ctrlKey) {
         return;
       }
 
-      if (options.preventDefault) {
+      if (preventDefault) {
         event.preventDefault();
       }
-      
-      callback(event);
+
+      onKeyMatch(event);
     };
-    
+
     document.addEventListener('keydown', handleKeyDown);
     return () => document.removeEventListener('keydown', handleKeyDown);
-  }, [key, callback, options]);
+  }, [key, ctrlOrMetaKey, preventDefault, enabled]);
 }

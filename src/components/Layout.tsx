@@ -55,7 +55,7 @@ export default function Layout() {
 
                     <div className="h-4 w-[1px] bg-border mx-1" />
 
-                    <nav className="flex items-center text-sm font-medium overflow-hidden">
+                    <nav aria-label="Breadcrumb" className="flex items-center text-sm font-medium overflow-hidden">
                         {breadcrumbs.map((crumb, i) => (
                             <React.Fragment key={crumb.path + i}>
                                 {i > 0 && <ChevronRight className="h-3.5 w-3.5 mx-2 text-muted-foreground shrink-0" />}
@@ -105,8 +105,8 @@ export default function Layout() {
                             </SelectTrigger>
                             <SelectContent
                                 side="bottom"
-                                className="left-auto right-0 min-w-32"
-                                style={{ width: '8rem', left: 'auto', right: 0 }}
+                                align="end"
+                                className="min-w-32 w-32"
                             >
                                 <SelectItem value="en">{t('common.language.english')}</SelectItem>
                                 <SelectItem value="zh-CN">{t('common.language.chineseSimplified')}</SelectItem>
@@ -116,7 +116,7 @@ export default function Layout() {
                     </div>
                 </header>
 
-                <main className="flex-1 overflow-y-auto bg-muted/20 p-[var(--ui-page-padding-mobile)] sm:p-[var(--ui-page-padding)]">
+                <main className="flex-1 overflow-y-auto [scrollbar-gutter:stable] bg-muted/20 p-[var(--ui-page-padding-mobile)] sm:p-[var(--ui-page-padding)]">
                     <Outlet />
                 </main>
             </SidebarInset>

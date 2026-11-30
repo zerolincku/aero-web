@@ -4,18 +4,13 @@ import { Card, CardHeader, CardTitle, CardContent, CardDescription, CardFooter }
 import { Button } from '../components/ui/button';
 import { Input } from '../components/ui/input';
 import { Label } from '../components/ui/label';
-import { useStore } from '../store/useStore';
+import { useStore, type User } from '../store/useStore';
 import { LogOut, Save, User as UserIcon, Languages } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '../components/ui/select';
 import { useShallow } from 'zustand/react/shallow';
-
-const ROLE_LABEL_KEY: Record<string, string> = {
-    Admin: 'common.role.admin',
-    Editor: 'common.role.editor',
-    Viewer: 'common.role.viewer',
-    Administrator: 'common.role.administrator',
-};
+import { ROLE_LABEL_KEY } from '@/lib/labels';
+import { ROUTER_CONFIG } from '@/config/router';
 
 export default function Settings() {
     const { currentUser, updateUser, logout, addToast } = useStore(
@@ -29,8 +24,35 @@ export default function Settings() {
     const navigate = useNavigate();
     const { t, i18n } = useTranslation();
 
-    const [name, setName] = useState(currentUser?.name ?? '');
-    const [email, setEmail] = useState(currentUser?.email ?? '');
+    const [profileDraft, setProfileDraft] = useState<{
+        sourceUser: User | null;
+        name: string;
+        email: string;
+    }>({
+        sourceUser: currentUser,
+        name: currentUser?.name ?? '',
+        email: currentUser?.email ?? '',
+    });
+
+    const isDraftSynced = profileDraft.sourceUser === currentUser;
+    const name = isDraftSynced ? profileDraft.name : (currentUser?.name ?? '');
+    const email = isDraftSynced ? profileDraft.email : (currentUser?.email ?? '');
+
+    const handleNameChange = (nextName: string) => {
+        setProfileDraft({
+            sourceUser: currentUser,
+            name: nextName,
+            email,
+        });
+    };
+
+    const handleEmailChange = (nextEmail: string) => {
+        setProfileDraft({
+            sourceUser: currentUser,
+            name,
+            email: nextEmail,
+        });
+    };
 
     const handleSave = () => {
         updateUser({ name, email });
@@ -43,7 +65,7 @@ export default function Settings() {
 
     const handleLogout = () => {
         logout();
-        navigate('/login');
+        navigate(ROUTER_CONFIG.loginPath);
         addToast({
             title: t('settings.toast.logoutTitle'),
             description: t('settings.toast.logoutDescription'),
@@ -84,7 +106,7 @@ export default function Settings() {
                                 <Input
                                     id="name"
                                     value={name}
-                                    onChange={(e) => setName(e.target.value)}
+                                    onChange={(e) => handleNameChange(e.target.value)}
                                 />
                             </div>
                             <div className="space-y-0">
@@ -93,7 +115,7 @@ export default function Settings() {
                                     id="email"
                                     type="email"
                                     value={email}
-                                    onChange={(e) => setEmail(e.target.value)}
+                                    onChange={(e) => handleEmailChange(e.target.value)}
                                 />
                             </div>
                             <div className="space-y-0">

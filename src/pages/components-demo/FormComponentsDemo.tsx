@@ -11,6 +11,7 @@ import {
     Clock} from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
+import { Textarea } from '@/components/ui/textarea';
 import { Label } from '@/components/ui/label';
 import {
     Select,
@@ -128,6 +129,49 @@ import { Label } from '@/components/ui/label';
   <Input id="email" placeholder="you@example.com" />
   <p className="text-[0.8rem] text-muted-foreground">Enter your email address.</p>
 </div>`}
+                    />
+                    <ComponentShowcase
+                        id="textarea"
+                        title={t('components.textareaExample.title')}
+                        description={t('components.textareaExample.description')}
+                        t={t}
+                        preview={
+                            <div className="grid gap-6 md:grid-cols-2 max-w-2xl">
+                                <div className="space-y-2">
+                                    <Label htmlFor="default-textarea">{t('components.textareaExample.default')}</Label>
+                                    <Textarea id="default-textarea" placeholder={t('components.textareaExample.placeholder')} />
+                                </div>
+                                <div className="space-y-2">
+                                    <Label htmlFor="disabled-textarea">{t('components.textareaExample.disabled')}</Label>
+                                    <Textarea id="disabled-textarea" disabled defaultValue="Read-only audit note" />
+                                </div>
+                                <div className="space-y-2">
+                                    <Label htmlFor="hint-textarea">{t('components.textareaExample.withLabel')}</Label>
+                                    <Textarea id="hint-textarea" rows={3} placeholder={t('components.textareaExample.placeholder')} />
+                                    <p className="text-[0.8rem] text-muted-foreground">Supports plain text or Markdown change notes.</p>
+                                </div>
+                                <div className="space-y-2">
+                                    <Label htmlFor="invalid-textarea">{t('components.textareaExample.invalid')}</Label>
+                                    <Textarea
+                                        id="invalid-textarea"
+                                        aria-invalid="true"
+                                        defaultValue="Missing subnet CIDR block"
+                                    />
+                                    <p className="text-[0.8rem] text-destructive">Please provide at least 20 characters.</p>
+                                </div>
+                            </div>
+                        }
+                        code={`import { Textarea } from '@/components/ui/textarea';
+import { Label } from '@/components/ui/label';
+
+<div className="space-y-2">
+  <Label htmlFor="notes">Change Notes</Label>
+  <Textarea id="notes" placeholder="Enter description or configuration notes..." />
+</div>
+
+// Disabled & Invalid states
+<Textarea disabled defaultValue="Read-only content" />
+<Textarea aria-invalid="true" defaultValue="Invalid value" />`}
                     />
                     <ComponentShowcase 
                         id="select"

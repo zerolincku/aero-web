@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { useFetchData } from '@/hooks/use-fetch-data';
 import { useTranslation } from 'react-i18next';
-import { Card, CardHeader, CardContent, CardFooter } from '../components/ui/card';
+import { Card, CardHeader, CardContent } from '../components/ui/card';
 import { Button } from '../components/ui/button';
 import { Table, TableHeader, TableBody, TableHead, TableRow, TableCell } from '../components/ui/table';
 import { Plus, Search, Filter, X, ChevronDown, ChevronUp } from 'lucide-react';
@@ -9,7 +9,7 @@ import { Input } from '../components/ui/input';
 import { Label } from '../components/ui/label';
 import { useStore } from '../store/useStore';
 import { cn } from '../lib/utils';
-import { DataTablePagination } from '@/components/ui/data-table-pagination';
+import { DataTableFooter } from '@/components/ui/data-table-pagination';
 import {
     Select,
     SelectContent,
@@ -23,6 +23,7 @@ import { useDebouncedValue } from '@/hooks/use-debounced-value';
 import { StatusBadge } from '@/components/ui/status-badge';
 import { TableSkeleton } from '@/components/ui/table-skeleton';
 import { DataTableEmptyRow, DataTableErrorRow } from '@/components/ui/data-table-state';
+import { STATUS_LABEL_KEY } from '@/lib/labels';
 
 const ORG_TYPE_LABEL_KEY: Record<string, string> = {
     University: 'orgs.types.university',
@@ -30,11 +31,6 @@ const ORG_TYPE_LABEL_KEY: Record<string, string> = {
     Corporate: 'orgs.types.corporate',
     Government: 'orgs.types.government',
     'Public Service': 'orgs.types.publicService',
-};
-
-const STATUS_LABEL_KEY: Record<'Active' | 'Inactive', string> = {
-    Active: 'common.status.active',
-    Inactive: 'common.status.inactive',
 };
 
 // Mock Data for Orgs
@@ -270,37 +266,14 @@ export default function Orgs() {
                     </Table>
                 </CardContent>
 
-                <CardFooter className="flex flex-col sm:flex-row items-center justify-between gap-4 border-t p-[var(--ui-panel-padding)]">
-                    <div className="flex flex-col sm:flex-row items-center gap-4 text-xs font-medium text-muted-foreground">
-                        <div className="flex items-center gap-2">
-                            <span>{t('common.actions.show')}</span>
-                            <div className="w-20">
-                                <Select value={table.pageSizeValue} onValueChange={table.setPageSizeValue}>
-                                    <SelectTrigger className="h-8">
-                                        <SelectValue placeholder="5" />
-                                    </SelectTrigger>
-                                    <SelectContent side="top">
-                                        {table.pageSizeOptions.map((size) => (
-                                            <SelectItem key={size} value={String(size)}>
-                                                {size}
-                                            </SelectItem>
-                                        ))}
-                                    </SelectContent>
-                                </Select>
-                            </div>
-                            <span>{t('common.actions.perPage')}</span>
-                        </div>
-                        <span className="opacity-70">
-                            {t('orgs.showingRange', {
-                                start: table.startItem,
-                                end: table.endItem,
-                                total: table.totalItems,
-                            })}
-                        </span>
-                    </div>
-
-                    <DataTablePagination table={table} className="mx-0 w-auto justify-end" />
-                </CardFooter>
+                <DataTableFooter
+                    table={table}
+                    showingText={t('orgs.showingRange', {
+                        start: table.startItem,
+                        end: table.endItem,
+                        total: table.totalItems,
+                    })}
+                />
             </Card>
         </div>
     );

@@ -83,6 +83,7 @@ export const en = {
                 perPage: 'per page',
                 navigate: 'Navigate',
                 select: 'Select',
+                remove: 'Remove',
                 close: 'Close',
             },
             status: {
@@ -983,9 +984,13 @@ export const en = {
                 title: 'Alert',
                 description: 'Displays a callout for user attention.',
             },
+            alertDialogExample: {
+                title: 'Alert Dialog',
+                description: 'A modal confirmation dialog that interrupts the user with important actions and requires explicit confirmation.',
+            },
             dialogExample: {
                 title: 'Dialog',
-                description: 'A window overlaid on either the primary window or another dialog window, rendering the content underneath inert.',
+                description: 'Modal dialogs for form editing, scrollable content, and multi-column resource details.',
             },
             toastExample: {
                 title: 'Toast (Sonner)',
@@ -993,7 +998,15 @@ export const en = {
             },
             sheetExample: {
                 title: 'Sheet',
-                description: 'Extends the Dialog component to display content that complements the main viewport.',
+                description: 'Slide-over drawers from any edge (left, right, top, bottom), form drawers, and wide detail panels.',
+            },
+            popoverExample: {
+                title: 'Popover',
+                description: 'Displays lightweight floating controls, quick filters, or inline configuration forms anchored to a trigger.',
+            },
+            dropdownMenuExample: {
+                title: 'Dropdown Menu',
+                description: 'Displays a menu of actions, checkboxes, radio options, and nested submenus triggered by a button.',
             },
             tooltipExample: {
                 title: 'Tooltip',
@@ -1056,6 +1069,15 @@ export const en = {
                 disabled: 'Disabled',
                 withLabel: 'With Label & Hint',
                 placeholder: 'Type something...',
+            },
+            textareaExample: {
+                title: 'Textarea',
+                description: 'Multi-line text input for descriptions, notes, and configuration payloads.',
+                default: 'Default',
+                disabled: 'Disabled',
+                withLabel: 'With Label & Hint',
+                invalid: 'Validation Error',
+                placeholder: 'Enter description or configuration notes...',
             },
             selectExample: {
                 title: 'Select',

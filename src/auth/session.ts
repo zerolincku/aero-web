@@ -8,16 +8,21 @@ export const getAccessToken = (): string | null => {
   return window.localStorage.getItem(ACCESS_TOKEN_STORAGE_KEY);
 };
 
+const decodeBase64Url = (input: string): string => {
+  const base64 = input.replace(/-/g, '+').replace(/_/g, '/');
+  const paddingLength = (4 - (base64.length % 4)) % 4;
+  return atob(base64 + '='.repeat(paddingLength));
+};
+
 export const isTokenExpired = (token: string): boolean => {
   try {
     const parts = token.split('.');
     if (parts.length !== 3) return false;
-    
-    const payloadBase64 = parts[1];
-    const payloadJson = atob(payloadBase64);
-    const payload = JSON.parse(payloadJson);
-    
-    if (payload.exp) {
+
+    const payloadJson = decodeBase64Url(parts[1]);
+    const payload = JSON.parse(payloadJson) as { exp?: unknown };
+
+    if (typeof payload.exp === 'number') {
       return Date.now() >= payload.exp * 1000;
     }
     return false;

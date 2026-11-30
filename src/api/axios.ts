@@ -32,13 +32,11 @@ instance.interceptors.response.use(
 
     if (error.response?.status === 401) {
       handleUnauthorizedSession();
-    } else {
-      // Global error toast for all other errors unless skipGlobalError is true
-      if (!error.config?.skipGlobalError) {
-        toast.error('Request Failed', {
-          description: normalizedError.message,
-        });
-      }
+    } else if (!axios.isCancel(error) && !error.config?.skipGlobalError) {
+      // Global error toast for all other errors unless canceled or skipGlobalError is true
+      toast.error('Request Failed', {
+        description: normalizedError.message,
+      });
     }
 
     return Promise.reject(normalizedError);

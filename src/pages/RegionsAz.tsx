@@ -3,6 +3,7 @@ import { useTranslation } from 'react-i18next';
 import { Button } from '@/components/ui/button';
 import { Card } from '@/components/ui/card';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
+import { StatusBadge } from '@/components/ui/status-badge';
 import { cn } from '@/lib/utils';
 import {
   ChevronDown,
@@ -144,12 +145,6 @@ const REGION_BLOCKS: RegionBlock[] = [
     ],
   },
 ];
-
-const STATUS_CLASS: Record<ZoneStatus, string> = {
-  active: 'bg-emerald-100 text-emerald-700',
-  maintenance: 'bg-amber-100 text-amber-700',
-  offline: 'bg-rose-100 text-rose-700',
-};
 
 const ZONE_DOT_CLASS: Record<ZoneStatus, string> = {
   active: 'bg-blue-500',
@@ -321,14 +316,11 @@ export default function RegionsAz() {
                             </div>
                           </TableCell>
                           <TableCell>
-                            <span
-                              className={cn(
-                                'inline-flex items-center rounded-full px-2.5 py-1 text-xs font-medium',
-                                STATUS_CLASS[zone.status]
-                              )}
-                            >
-                              {t(`regionsAz.status.${zone.status}`)}
-                            </span>
+                            <StatusBadge
+                              status={zone.status}
+                              label={t(`regionsAz.status.${zone.status}`)}
+                              className="py-1"
+                            />
                           </TableCell>
                           <TableCell className="text-sm text-muted-foreground">
                             {zone.hostCount} {t('regionsAz.region.hosts')}

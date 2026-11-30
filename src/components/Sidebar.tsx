@@ -1,4 +1,4 @@
-import { useState, useEffect, useRef } from 'react';
+import { useState, useEffect } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import {
@@ -35,24 +35,43 @@ export default function Sidebar() {
     const { state } = useSidebar();
     const isCollapsed = state === 'collapsed';
 
-    const [expandedMenus, setExpandedMenus] = useState<string[]>([]);
+    const [menuState, setMenuState] = useState<{ pathname: string; expanded: string[] }>(() => ({
+        pathname: location.pathname,
+        expanded: navRoutes
+            .filter(
+                (item) =>
+                    item.children &&
+                    (location.pathname === item.path ||
+                        item.children.some((child) => location.pathname === child.path)),
+            )
+            .map((item) => item.path),
+    }));
     const [collapsedMenuPath, setCollapsedMenuPath] = useState<string | null>(null);
 
     const [isSearchOpen, setIsSearchOpen] = useState(false);
-    const lastFocusedElementRef = useRef<HTMLElement | null>(null);
+
+    const matchingParentPaths = navRoutes
+        .filter(
+            (item) =>
+                item.children &&
+                (location.pathname === item.path ||
+                    item.children.some((child) => location.pathname === child.path)),
+        )
+        .map((item) => item.path);
+
+    const expandedMenus =
+        menuState.pathname === location.pathname
+            ? menuState.expanded
+            : Array.from(new Set([...menuState.expanded, ...matchingParentPaths]));
 
     const getRouteLabel = (route: RouteConfig) => t(route.labelKey, { defaultValue: route.label });
 
     const openSearch = () => {
-        lastFocusedElementRef.current = document.activeElement instanceof HTMLElement ? document.activeElement : null;
         setIsSearchOpen(true);
     };
 
     const closeSearch = () => {
         setIsSearchOpen(false);
-        window.setTimeout(() => {
-            lastFocusedElementRef.current?.focus();
-        }, 0);
     };
 
     const toggleMenu = (key: string) => {
@@ -61,28 +80,31 @@ export default function Sidebar() {
             return;
         }
         setCollapsedMenuPath(null);
-        setExpandedMenus((prev) => (prev.includes(key) ? prev.filter((item) => item !== key) : [...prev, key]));
+        setMenuState((prev) => {
+            const baseExpanded =
+                prev.pathname === location.pathname
+                    ? prev.expanded
+                    : Array.from(new Set([...prev.expanded, ...matchingParentPaths]));
+            const nextExpanded = baseExpanded.includes(key)
+                ? baseExpanded.filter((item) => item !== key)
+                : [...baseExpanded, key];
+            return { pathname: location.pathname, expanded: nextExpanded };
+        });
     };
 
     useKeyboardShortcut('k', openSearch, { ctrlOrMetaKey: true, preventDefault: true });
 
     useEffect(() => {
+        if (!collapsedMenuPath) return;
         const handleClick = (e: MouseEvent) => {
-            const target = e.target as HTMLElement;
-            if (!target.closest('[data-collapsed-menu-root="true"]')) setCollapsedMenuPath(null);
+            const target = e.target as HTMLElement | null;
+            if (!target?.closest('[data-collapsed-menu-root="true"]')) {
+                setCollapsedMenuPath(null);
+            }
         };
         document.addEventListener('mousedown', handleClick);
         return () => document.removeEventListener('mousedown', handleClick);
-    }, []);
-
-    useEffect(() => {
-        if (isCollapsed) return;
-        navRoutes.forEach((item) => {
-            if (item.children && (location.pathname === item.path || item.children.some((child) => location.pathname === child.path))) {
-                setExpandedMenus((prev) => (prev.includes(item.path) ? prev : [...prev, item.path]));
-            }
-        });
-    }, [location.pathname, isCollapsed]);
+    }, [collapsedMenuPath]);
 
     return (
         <>
@@ -131,6 +153,7 @@ export default function Sidebar() {
                                         <SidebarMenuButton
                                             onClick={() => toggleMenu(item.path)}
                                             isActive={isActiveParent}
+                                            aria-expanded={isCollapsed ? collapsedMenuPath === item.path : isExpanded}
                                             tooltip={itemLabel}
                                             className="h-10 rounded-lg px-2.5 group-data-[collapsible=icon]:h-10 group-data-[collapsible=icon]:w-10 group-data-[collapsible=icon]:px-0 data-[active=true]:bg-primary/10 data-[active=true]:text-primary data-[active=true]:font-normal"
                                         >

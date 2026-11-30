@@ -121,7 +121,7 @@ export const FileUpload = React.forwardRef<HTMLInputElement, FileUploadProps>(
         {files.length > 0 && (
           <div className="mt-4 space-y-2">
             {files.map((file, idx) => (
-              <div key={idx} className="flex items-center justify-between p-3 border rounded-md bg-card shadow-sm">
+              <div key={`${file.name}-${file.size}-${file.lastModified}-${idx}`} className="flex items-center justify-between p-3 border rounded-md bg-card shadow-sm">
                 <div className="flex items-center space-x-3 overflow-hidden">
                   <div className="p-2 bg-primary/10 rounded-full text-primary">
                     <File className="w-4 h-4" />
@@ -132,9 +132,11 @@ export const FileUpload = React.forwardRef<HTMLInputElement, FileUploadProps>(
                   </div>
                 </div>
                 <Button
+                  type="button"
                   variant="ghost"
                   size="icon"
                   disabled={disabled}
+                  aria-label={t('common.actions.remove', 'Remove')}
                   className="h-8 w-8 text-muted-foreground hover:text-destructive"
                   onClick={(e) => {
                     e.stopPropagation()

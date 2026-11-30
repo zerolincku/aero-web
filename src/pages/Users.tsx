@@ -1,33 +1,21 @@
 import { useState } from 'react';
 import { useFetchData } from '@/hooks/use-fetch-data';
 import { useTranslation } from 'react-i18next';
-import { Card, CardHeader, CardTitle, CardDescription, CardContent, CardFooter } from '../components/ui/card';
+import { Card, CardHeader, CardTitle, CardDescription, CardContent } from '../components/ui/card';
 import { Button } from '../components/ui/button';
 import { Table, TableHeader, TableBody, TableHead, TableRow, TableCell } from '../components/ui/table';
 import { Avatar, AvatarFallback } from '../components/ui/avatar';
 import { Plus, Search } from 'lucide-react';
 import { Input } from '../components/ui/input';
 import { useStore } from '../store/useStore';
-import { DataTablePagination } from '@/components/ui/data-table-pagination';
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '../components/ui/select';
+import { DataTableFooter } from '@/components/ui/data-table-pagination';
 import { useDataTable } from '@/hooks/use-data-table';
 import { ActionMenu, ActionMenuItem } from '@/components/ActionMenu';
 import { useDebouncedValue } from '@/hooks/use-debounced-value';
 import { StatusBadge } from '@/components/ui/status-badge';
 import { TableSkeleton } from '@/components/ui/table-skeleton';
 import { DataTableEmptyRow, DataTableErrorRow } from '@/components/ui/data-table-state';
-
-const ROLE_LABEL_KEY: Record<string, string> = {
-    Admin: 'common.role.admin',
-    Editor: 'common.role.editor',
-    Viewer: 'common.role.viewer',
-    Administrator: 'common.role.administrator',
-};
-
-const STATUS_LABEL_KEY: Record<'Active' | 'Inactive', string> = {
-    Active: 'common.status.active',
-    Inactive: 'common.status.inactive',
-};
+import { ROLE_LABEL_KEY, STATUS_LABEL_KEY } from '@/lib/labels';
 
 // Extended Mock Data for Pagination
 const MOCK_USERS = [
@@ -182,40 +170,14 @@ export default function Users() {
                     </Table>
                 </CardContent>
 
-                <CardFooter className="flex flex-col sm:flex-row items-center justify-between gap-4 border-t p-[var(--ui-panel-padding)]">
-                    <div className="flex flex-col sm:flex-row items-center gap-4 text-xs font-medium text-muted-foreground">
-                        <div className="flex items-center gap-2">
-                            <span>{t('common.actions.show')}</span>
-                            <div className="w-20">
-                                <Select
-                                    value={table.pageSizeValue}
-                                    onValueChange={table.setPageSizeValue}
-                                >
-                                    <SelectTrigger className="h-8">
-                                        <SelectValue placeholder="5" />
-                                    </SelectTrigger>
-                                    <SelectContent side="top">
-                                        {table.pageSizeOptions.map((size) => (
-                                            <SelectItem key={size} value={String(size)}>
-                                                {size}
-                                            </SelectItem>
-                                        ))}
-                                    </SelectContent>
-                                </Select>
-                            </div>
-                            <span>{t('common.actions.perPage')}</span>
-                        </div>
-                        <span className="opacity-70">
-                            {t('users.showingRange', {
-                                start: table.startItem,
-                                end: table.endItem,
-                                total: table.totalItems,
-                            })}
-                        </span>
-                    </div>
-
-                    <DataTablePagination table={table} className="mx-0 w-auto justify-end" />
-                </CardFooter>
+                <DataTableFooter
+                    table={table}
+                    showingText={t('users.showingRange', {
+                        start: table.startItem,
+                        end: table.endItem,
+                        total: table.totalItems,
+                    })}
+                />
             </Card>
         </div>
     );

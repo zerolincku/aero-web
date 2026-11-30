@@ -80,7 +80,8 @@ export function useDataTable<T>({
     onLoadError?.(error);
   });
 
-  const pageSize = Number.parseInt(pageSizeValue, 10) || initialPageSize;
+  const parsedPageSize = Number.parseInt(pageSizeValue, 10);
+  const pageSize = Math.max(1, (Number.isFinite(parsedPageSize) && parsedPageSize > 0 ? parsedPageSize : initialPageSize) || 1);
   const isRemote = loadPage !== undefined;
   const currentPage = pageState.queryKey === queryKey ? pageState.page : 1;
   const remotePageMatches = remotePage?.queryKey === queryKey

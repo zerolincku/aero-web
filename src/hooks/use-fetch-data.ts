@@ -15,9 +15,14 @@ export function useFetchData<T>(
 ) {
   const { requestKey } = options;
   const requestSequence = useRef(0);
+  const fetcherRef = useRef(fetcher);
   const [data, setData] = useState<T>();
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<Error | null>(null);
+
+  useEffect(() => {
+    fetcherRef.current = fetcher;
+  });
 
   const execute = useCallback(async () => {
     const sequence = ++requestSequence.current;
@@ -25,7 +30,7 @@ export function useFetchData<T>(
     setError(null);
 
     try {
-      const result = await fetcher();
+      const result = await fetcherRef.current();
       if (sequence === requestSequence.current) {
         setData(result);
       }
@@ -38,7 +43,7 @@ export function useFetchData<T>(
         setLoading(false);
       }
     }
-  }, [fetcher]);
+  }, []);
 
   useEffect(() => {
     let active = true;

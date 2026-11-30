@@ -14,33 +14,34 @@ export interface AuthSlice {
   updateUser: (data: Partial<User>) => void;
 }
 
-export const createAuthSlice: StateCreator<AuthSlice, [], [], AuthSlice> = (set) => ({
-  isAuthenticated: hasAccessToken(),
-  currentUser: null,
-  setSession: (session) => {
-    setAccessToken(session.accessToken);
-    set({
-      isAuthenticated: true,
-      currentUser: session.user,
-    });
-  },
-  logout: () => {
+export const createAuthSlice: StateCreator<AuthSlice, [], [], AuthSlice> = (set) => {
+  const clearSessionState = () => {
     clearAccessToken();
     set({ isAuthenticated: false, currentUser: null });
-  },
-  handleUnauthorized: () => {
-    clearAccessToken();
-    set({ isAuthenticated: false, currentUser: null });
-  },
-  syncAuthFromStorage: () => {
-    const authenticated = hasAccessToken();
-    if (!authenticated) {
-      set({ isAuthenticated: false, currentUser: null });
-      return;
-    }
-    set((state) => ({ isAuthenticated: true, currentUser: state.currentUser }));
-  },
-  updateUser: (data) => set((state) => ({
-    currentUser: state.currentUser ? { ...state.currentUser, ...data } : null
-  })),
-});
+  };
+
+  return {
+    isAuthenticated: hasAccessToken(),
+    currentUser: null,
+    setSession: (session) => {
+      setAccessToken(session.accessToken);
+      set({
+        isAuthenticated: true,
+        currentUser: session.user,
+      });
+    },
+    logout: clearSessionState,
+    handleUnauthorized: clearSessionState,
+    syncAuthFromStorage: () => {
+      const authenticated = hasAccessToken();
+      if (!authenticated) {
+        set({ isAuthenticated: false, currentUser: null });
+        return;
+      }
+      set((state) => ({ isAuthenticated: true, currentUser: state.currentUser }));
+    },
+    updateUser: (data) => set((state) => ({
+      currentUser: state.currentUser ? { ...state.currentUser, ...data } : null,
+    })),
+  };
+};

@@ -62,6 +62,7 @@ export default function ComponentsPage() {
     const navItems = [
         { id: 'button', label: t('components.sections.button') },
         { id: 'input', label: t('components.sections.input') },
+        { id: 'textarea', label: t('components.textareaExample.title') },
         { id: 'select', label: t('components.sections.select') },
         { id: 'multi-select', label: t('components.multiSelectExample.title') },
         { id: 'switch', label: t('components.switchExample.title') },
@@ -87,7 +88,10 @@ export default function ComponentsPage() {
         { id: 'timeline', label: t('components.timelineExample.title') },
         { id: 'alert', label: t('components.alertExample.title') },
         { id: 'dialog', label: t('components.dialogExample.title') },
+        { id: 'alert-dialog', label: t('components.alertDialogExample.title') },
         { id: 'sheet', label: t('components.sheetExample.title') },
+        { id: 'popover', label: t('components.popoverExample.title') },
+        { id: 'dropdown-menu', label: t('components.dropdownMenuExample.title') },
         { id: 'toast', label: t('components.toastExample.title') },
         { id: 'tooltip', label: t('components.tooltipExample.title') },
         { id: 'hover-card', label: t('components.hoverCardExample.title') },

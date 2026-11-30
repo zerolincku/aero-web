@@ -83,6 +83,7 @@ export const zhCN = {
                 perPage: '每页',
                 navigate: '导航',
                 select: '选择',
+                remove: '移除',
                 close: '关闭',
             },
             status: {
@@ -906,6 +907,15 @@ export const zhCN = {
                 withLabel: '带标签提示',
                 placeholder: '请输入内容...',
             },
+            textareaExample: {
+                title: '多行文本域 (Textarea)',
+                description: '用于填写描述、备注、变更说明或配置内容的多行输入框。',
+                default: '默认状态',
+                disabled: '禁用状态',
+                withLabel: '带标签与提示',
+                invalid: '校验失败状态',
+                placeholder: '请输入描述或配置说明...',
+            },
             selectExample: {
                 title: '选择器',
                 description: '用于在多个选项中进行选择。',
@@ -1023,17 +1033,29 @@ export const zhCN = {
                 title: '警告提示 (Alert)',
                 description: '用于展示需要用户关注的重要提示信息。',
             },
+            alertDialogExample: {
+                title: '确认弹窗 (Alert Dialog)',
+                description: '用于危险操作或关键变更的二次确认弹窗，点击遮罩不会关闭，需用户明确选择操作。',
+            },
             dialogExample: {
                 title: '对话框 (Dialog)',
-                description: '覆盖在主窗口之上的弹窗，要求用户进行交互。',
+                description: '模态弹窗组件，涵盖表单编辑弹窗、长内容滚动弹窗及宽尺寸详情弹窗。',
             },
             toastExample: {
                 title: '全局提示 (Toast)',
                 description: '在屏幕边缘弹出的消息提示气泡。',
             },
             sheetExample: {
-                title: '抽屉 (Sheet)',
-                description: '从屏幕边缘滑出的面板，用于展示详细内容或表单。',
+                title: '侧边弹窗 / 抽屉 (Sheet)',
+                description: '从屏幕四侧滑出的抽屉面板，涵盖上下左右方向、配置表单抽屉及宽版滚动详情抽屉。',
+            },
+            popoverExample: {
+                title: '气泡弹窗 (Popover)',
+                description: '围绕触发元素弹出的轻量浮层，适用于快速筛选、行内配置与参数微调。',
+            },
+            dropdownMenuExample: {
+                title: '下拉菜单 (Dropdown Menu)',
+                description: '支持分组、图标、快捷键提示、复选/单选项与多级子菜单的下拉菜单组件。',
             },
             tooltipExample: {
                 title: '文字提示 (Tooltip)',
