@@ -105,6 +105,7 @@ export default function Settings() {
                                 <Label htmlFor="name">{t('settings.profile.displayName')}</Label>
                                 <Input
                                     id="name"
+                                    autoComplete="name"
                                     value={name}
                                     onChange={(e) => handleNameChange(e.target.value)}
                                 />
@@ -114,6 +115,7 @@ export default function Settings() {
                                 <Input
                                     id="email"
                                     type="email"
+                                    autoComplete="email"
                                     value={email}
                                     onChange={(e) => handleEmailChange(e.target.value)}
                                 />

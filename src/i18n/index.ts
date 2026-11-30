@@ -46,6 +46,12 @@ const getInitialLanguage = (): SupportedLanguage => {
 const isSupportedLanguage = (value: string): value is SupportedLanguage =>
     (SUPPORTED_LANGUAGES as readonly string[]).includes(value);
 
+const syncDocumentLanguage = (language: string) => {
+    if (typeof document !== 'undefined') {
+        document.documentElement.lang = language;
+    }
+};
+
 const preloadLocaleResources = async (languages: SupportedLanguage[]): Promise<LocaleResourceMap> => {
     const entries = await Promise.all(
         languages.map(async (language) => [language, await localeLoaders[language]()] as const),
@@ -84,6 +90,8 @@ await i18n
         },
     });
 
+syncDocumentLanguage(i18n.resolvedLanguage || initialLanguage);
+
 const baseChangeLanguage = i18n.changeLanguage.bind(i18n);
 i18n.changeLanguage = async (language?: string, callback?: Callback) => {
     if (language && isSupportedLanguage(language)) {
@@ -100,6 +108,7 @@ if (import.meta.env.DEV) {
 }
 
 i18n.on('languageChanged', (language) => {
+    syncDocumentLanguage(language);
     if (typeof window !== 'undefined') {
         window.localStorage.setItem(LANGUAGE_STORAGE_KEY, language);
     }

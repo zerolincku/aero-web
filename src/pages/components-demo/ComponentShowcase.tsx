@@ -41,10 +41,10 @@ export function ComponentShowcase({ title, description, id, preview, code, t }: 
     const [view, setView] = useState<'preview' | 'code'>('preview');
 
     return (
-        <section id={id} className="scroll-mt-20">
+        <section id={id} className="scroll-mt-20 [content-visibility:auto] [contain-intrinsic-size:auto_320px]">
             <div className="mb-4">
-                <h3 className="text-2xl font-semibold tracking-tight">{title}</h3>
-                <p className="text-muted-foreground mt-1">{description}</p>
+                <h3 className="text-2xl font-semibold tracking-tight text-balance">{title}</h3>
+                <p className="text-muted-foreground mt-1 text-pretty">{description}</p>
             </div>
             
             <div className="border rounded-lg">

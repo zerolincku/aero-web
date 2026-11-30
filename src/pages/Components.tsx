@@ -119,7 +119,8 @@ export default function ComponentsPage() {
     const scrollTo = (id: string) => {
         const el = document.getElementById(id);
         if (el) {
-            el.scrollIntoView({ behavior: 'smooth' });
+            const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+            el.scrollIntoView({ behavior: prefersReducedMotion ? 'auto' : 'smooth' });
         }
     };
 
@@ -127,7 +128,7 @@ export default function ComponentsPage() {
         <div className="flex h-full flex-col md:flex-row">
             {/* Sidebar Navigation */}
             <aside className="w-full md:w-64 border-r shrink-0">
-                <div className="sticky top-0 h-full p-4 overflow-y-auto">
+                <div className="sticky top-0 h-full p-4 overflow-y-auto overscroll-contain">
                     <h4 className="mb-4 text-sm font-semibold tracking-tight uppercase text-muted-foreground">
                         {t('components.title')}
                     </h4>

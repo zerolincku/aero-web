@@ -30,7 +30,7 @@ const CardTitle = React.forwardRef<HTMLParagraphElement, React.HTMLAttributes<HT
         <h3
             ref={ref}
             data-slot="card-title"
-            className={cn("text-2xl font-semibold leading-none tracking-tight", className)}
+            className={cn("text-2xl font-semibold leading-none tracking-tight text-balance", className)}
             {...props}
         />
     )
@@ -42,7 +42,7 @@ const CardDescription = React.forwardRef<HTMLParagraphElement, React.HTMLAttribu
         <p
             ref={ref}
             data-slot="card-description"
-            className={cn("text-sm text-muted-foreground", className)}
+            className={cn("text-sm text-muted-foreground text-pretty", className)}
             {...props}
         />
     )

@@ -112,7 +112,7 @@ function CommandPaletteDialog({ onClose }: { onClose: () => void }) {
                     {t('sidebar.esc')}
                 </div>
             </div>
-            <div className="max-h-[300px] overflow-y-auto p-2" ref={scrollContainerRef}>
+            <div className="max-h-[300px] overflow-y-auto overscroll-contain p-2" ref={scrollContainerRef}>
                 {filteredItems.map((item, idx) => (
                     <button
                         type="button"

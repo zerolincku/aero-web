@@ -63,7 +63,7 @@ export function Statistic({
       >
         <div className="min-w-0 pr-2">
           <div className="text-xs font-normal text-muted-foreground truncate">{title}</div>
-          <div className="flex items-baseline gap-1 mt-0.5">
+          <div className="flex items-baseline gap-1 mt-0.5 tabular-nums">
             {prefix && <span className="text-xs font-medium text-muted-foreground">{prefix}</span>}
             <span className="text-lg font-bold tracking-tight">{formattedValue}</span>
             {suffix && <span className="text-xs font-normal text-muted-foreground">{suffix}</span>}
@@ -74,7 +74,7 @@ export function Statistic({
           {trendValue && (
             <div
               className={cn(
-                'flex items-center text-xs font-medium',
+                'flex items-center text-xs font-medium tabular-nums',
                 isGood && 'text-emerald-600 dark:text-emerald-400',
                 isBad && 'text-destructive',
                 !isGood && !isBad && 'text-muted-foreground'
@@ -110,7 +110,7 @@ export function Statistic({
         </div>
       </CardHeader>
       <CardContent>
-        <div className="flex items-baseline gap-1">
+        <div className="flex items-baseline gap-1 tabular-nums">
           {prefix && <span className="text-sm font-semibold text-muted-foreground">{prefix}</span>}
           <div className="text-2xl font-bold tracking-tight">{formattedValue}</div>
           {suffix && <span className="text-sm text-muted-foreground">{suffix}</span>}
@@ -121,7 +121,7 @@ export function Statistic({
             {trendValue && (
               <div
                 className={cn(
-                  'flex items-center font-medium gap-0.5',
+                  'flex items-center font-medium gap-0.5 tabular-nums',
                   isGood && 'text-emerald-600 dark:text-emerald-400',
                   isBad && 'text-destructive',
                   !isGood && !isBad && 'text-muted-foreground'

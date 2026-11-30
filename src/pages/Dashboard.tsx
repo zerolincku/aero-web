@@ -155,10 +155,10 @@ function Dashboard() {
 
   return (
     <div className="ui-page-stack">
-      <div className="flex flex-col gap-4 xl:flex-row xl:items-center xl:justify-between">
+      <div className="flex flex-col gap-4 @4xl:flex-row @4xl:items-center @4xl:justify-between">
         <div>
-          <h2 className="text-3xl font-bold tracking-tight">{t('dashboard.title')}</h2>
-          <p className="text-muted-foreground">{t('dashboard.subtitle')}</p>
+          <h2 className="text-3xl font-bold tracking-tight text-balance">{t('dashboard.title')}</h2>
+          <p className="text-muted-foreground text-pretty">{t('dashboard.subtitle')}</p>
         </div>
 
         <div className="flex w-full flex-col gap-2 sm:w-auto sm:flex-row sm:items-center">
@@ -173,7 +173,7 @@ function Dashboard() {
         </div>
       </div>
 
-      <div className="grid gap-4 md:grid-cols-2 2xl:grid-cols-4">
+      <div className="grid gap-4 @2xl:grid-cols-2 @6xl:grid-cols-4">
         {summaryCards.map((card) => {
           const Icon = card.icon;
           return (
@@ -190,12 +190,12 @@ function Dashboard() {
               <CardContent className="space-y-2">
                 <p className="text-sm text-muted-foreground">{card.title}</p>
                 <div className="flex items-baseline gap-2">
-                  <p className="text-3xl font-bold tracking-tight">{card.value}</p>
-                  <span className={`text-xs font-semibold ${card.accent === 'amber' ? 'text-amber-600 dark:text-amber-400' : 'text-emerald-600 dark:text-emerald-400'}`}>
+                  <p className="text-3xl font-bold tracking-tight tabular-nums">{card.value}</p>
+                  <span className={`text-xs font-semibold tabular-nums ${card.accent === 'amber' ? 'text-amber-600 dark:text-amber-400' : 'text-emerald-600 dark:text-emerald-400'}`}>
                     {card.sub}
                   </span>
                 </div>
-                <div className="flex items-center justify-between text-xs text-muted-foreground">
+                <div className="flex items-center justify-between text-xs text-muted-foreground tabular-nums">
                   <span>{card.meta}</span>
                   <span>{card.metaRight}</span>
                 </div>
@@ -205,7 +205,7 @@ function Dashboard() {
         })}
       </div>
 
-      <div className="grid gap-4 2xl:grid-cols-[minmax(0,1fr)_340px]">
+      <div className="grid gap-4 @6xl:grid-cols-[minmax(0,1fr)_340px]">
         <Card className="shadow-none">
           <CardHeader className="pb-2">
             <div className="flex items-center justify-between">
@@ -237,7 +237,7 @@ function Dashboard() {
                 <div className="w-32 space-y-1 text-right">
                   <div className="flex items-center justify-between text-xs">
                     <span className={host.level === 'Critical' ? 'text-destructive' : host.level === 'High' ? 'text-amber-600 dark:text-amber-400' : 'text-primary'}>{host.level}</span>
-                    <span className="font-semibold">{host.usage}%</span>
+                    <span className="font-semibold tabular-nums">{host.usage}%</span>
                   </div>
                   <div className="h-1.5 overflow-hidden rounded-full bg-muted">
                     <div className={`h-full rounded-full ${host.color}`} style={{ width: `${host.usage}%` }} />
